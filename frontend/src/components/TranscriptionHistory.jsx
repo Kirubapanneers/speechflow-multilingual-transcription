@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:8000/api/transcriptions/";
+const API_URL = `${import.meta.env.VITE_API_URL}/api/transcriptions/`;
 
 function TranscriptionHistory({ refreshKey }) {
   const [transcriptions, setTranscriptions] = useState([]);

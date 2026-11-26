@@ -2,6 +2,9 @@
 import { useRef, useState } from "react";
 import TranscriptionHistory from "./components/TranscriptionHistory";
 
+const API_URL = import.meta.env.VITE_API_URL;
+const WS_URL = import.meta.env.VITE_WS_URL;
+
 function App() {
   const [isRecording, setIsRecording] = useState(false);
   const [status, setStatus] = useState("Ready");
@@ -24,7 +27,7 @@ function App() {
   async function saveTranscription(text) {
     try {
       const response = await fetch(
-        "http://localhost:8000/api/transcriptions/",
+        `${API_URL}/api/transcriptions/`,
         {
           method: "POST",
           headers: {
@@ -125,9 +128,7 @@ function App() {
       processorRef.current = processor;
 
       // Connect to FastAPI WebSocket
-      const socket = new WebSocket(
-        "ws://localhost:8000/ws/transcribe"
-      );
+      const socket = new WebSocket(WS_URL);
 
       socketRef.current = socket;
       socket.binaryType = "arraybuffer";
